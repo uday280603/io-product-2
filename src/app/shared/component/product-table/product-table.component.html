@@ -1,0 +1,38 @@
+<div class="card" *ngIf="getAllProducts.length > 0 ;  else nodata">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <td>Sr No</td>
+                        <td>Product Name</td>
+                        <td>Category</td>
+                        <td>Price</td>
+                        <td>In Stock</td>
+                        <td>Edit</td>
+                        <td>Remove</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let prod of getAllProducts ; let i = index ; trackBy trackByfun">
+                        <td>{{i+1}}</td>
+                        <td>{{prod.productName}}</td>
+                        <td>{{prod.category}}</td>
+                        <td>{{prod.price | currency :'INR'}}</td>
+                        <td>{{prod.inStock ? 'Yes' : 'No'}}</td>
+                        <td>
+                            <button mat-raised-button color="primary" (click)="onEdit(prod)"> <mat-icon>edit</mat-icon></button>
+                        </td>
+                        <td>
+                            <button mat-raised-button color="warn" (click)="onRemoveProduct(prod.productId)"> <mat-icon>delete</mat-icon></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<ng-template #nodata>
+    <p class="alert alert-danger">NO ACCESSORIES YET ...!!</p>
+</ng-template>
